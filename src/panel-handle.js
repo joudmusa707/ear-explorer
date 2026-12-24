@@ -24,7 +24,14 @@ export function addPanelHandle(world) {
   const startPos = handle.position.clone();
   const handleEntity = world.createTransformEntity(handle);
   handleEntity.addComponent(RayInteractable);
-  const drag = makeDraggable(handle, handle);
+  // keep the panel within 2.5 m of where it started, between knee and head height
+  const drag = makeDraggable(handle, handle, {
+    limit: (p) => {
+      p.x = Math.min(startPos.x + 2.5, Math.max(startPos.x - 2.5, p.x));
+      p.z = Math.min(startPos.z + 2.5, Math.max(startPos.z - 2.5, p.z));
+      p.y = Math.min(1.9, Math.max(0.3, p.y));
+    },
+  });
 
   const sys = world.getSystem(PanelFollowSystem); // registered in index.js
   Object.assign(sys, { panelObj, handle, offset, drag, startYaw: panelObj.rotation.y });

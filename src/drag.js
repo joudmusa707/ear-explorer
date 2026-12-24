@@ -10,9 +10,10 @@ import { Vector3 } from '@iwsdk/core';
  *
  * `target`  – the Object3D that moves (its parent must be the scene)
  * `hit`     – the Object3D the pointer must press on (the target or a child of it)
- * options   – scale: true to allow two-hand resize/turn, min/max scale, onChange()
+ * options   – scale: true to allow two-hand resize/turn, min/max scale, onChange(),
+ *             limit(position): keeps the object where the user can still reach it
  */
-export function makeDraggable(target, hit, { scale = false, minScale = 0.5, maxScale = 6, onChange } = {}) {
+export function makeDraggable(target, hit, { scale = false, minScale = 0.5, maxScale = 6, onChange, limit } = {}) {
   const pointers = new Map(); // pointerId -> current world point
   let start = null; // snapshot when the set of pointers changed
 
@@ -53,6 +54,7 @@ export function makeDraggable(target, hit, { scale = false, minScale = 0.5, maxS
       target.rotation.y = start.rotY + (ang1 - ang0);
       target.position.copy(start.pos).add(mid1.sub(mid0));
     }
+    limit?.(target.position);
     onChange?.();
   });
 

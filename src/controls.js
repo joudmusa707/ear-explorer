@@ -141,12 +141,18 @@ export function setupControls(world, ear, sys) {
   ear.onScale = refresh; // resizing with two hands updates the size shown
   refresh();
 
-  // ---- keyboard, for testing in the emulator ----
+  // ---- keyboard, for testing in the 2D view (not inside XR) ----
   // 1-5 select a part · Esc close · L language · X X-ray · + / - size · [ ] turn · R reset
   // H hearing · N next note · B balance · C crystals · D take parts out
   const noteKeys = Object.keys(NOTES);
+  // Only outside XR: inside XR the emulator uses the keyboard for the controllers
+  // (W A S D Q E R X Z …), and the same keys must not also change the scene.
+  let inXR = false;
+  world.visibilityState.subscribe((state) => {
+    inXR = state !== VisibilityState.NonImmersive;
+  });
   window.addEventListener('keydown', (e) => {
-    if (e.repeat) return;
+    if (e.repeat || inXR) return;
     const key = e.key.toLowerCase();
     const part = PARTS.find((p) => p.key === e.key);
     if (part) selection.select(part.id);

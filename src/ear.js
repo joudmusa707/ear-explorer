@@ -59,7 +59,12 @@ export function buildEar(world) {
   // (Our own drag, not a grab component: a grab component hides the ray, so the user
   //  could not see that they are pointing at the stand.)
   standEntity.addComponent(RayInteractable);
-  const standDrag = makeDraggable(stand, stand, { scale: true, minScale: MIN_SCALE, maxScale: MAX_SCALE });
+  const standDrag = makeDraggable(stand, stand, {
+    scale: true,
+    minScale: MIN_SCALE,
+    maxScale: MAX_SCALE,
+    limit: keepInReach, // a fast hand movement can't throw the ear out of sight
+  });
 
   // ---- ear root + normalised model ----
   const earRoot = new Group();
@@ -122,6 +127,14 @@ export function buildEar(world) {
   }
 
   return { stand, standEntity, standDrag, earRoot, earRootEntity, tiltPivot, earModel, parts };
+}
+
+// The stand stays within 2.5 m of where it started, between knee and head height.
+const REACH = 2.5;
+function keepInReach(p) {
+  p.x = Math.min(STAND_START.x + REACH, Math.max(STAND_START.x - REACH, p.x));
+  p.z = Math.min(STAND_START.z + REACH, Math.max(STAND_START.z - REACH, p.z));
+  p.y = Math.min(2.0, Math.max(0.5, p.y));
 }
 
 // Turn the model so the lateral (horizontal) canal is level and the nerves point down,
