@@ -1,0 +1,48 @@
+EAR EXPLORER – NARRATION FOR ELEVENLABS
+=========================================
+Make 10 files. For each one: paste the text, generate, download as MP3,
+rename it exactly as shown, and put it in the folder shown.
+
+Settings (ElevenLabs website → Text to Speech):
+  Model : Eleven Multilingual v2
+  Voice : one voice for English (calm, clear). For Arabic, pick a voice that is
+          labelled Arabic (Modern Standard Arabic / فصحى), not a dialect.
+  Keep the same voice for all English files, and the same voice for all Arabic files.
+
+
+========== ENGLISH  →  public/audio/en/ ==========
+
+--- File: cochlea.mp3 ---
+Cochlea. A fluid-filled tube coiled like a snail shell, about the size of a pea. Thousands of tiny hair cells inside turn sound vibrations into electrical signals. High notes are picked up near its entrance, low notes near its tip.
+
+--- File: canals.mp3 ---
+Semicircular canals. Three fluid-filled loops set at right angles, like the corner of a box. When you turn, nod or tilt your head, the fluid lags behind and bends tiny hair cells. This tells your brain how your head is rotating.
+
+--- File: cochlear_nerve.mp3 ---
+Cochlear nerve. Tens of thousands of nerve fibres that carry sound signals from the cochlea to the brainstem. It is one half of the eighth cranial nerve, the nerve of hearing and balance.
+
+--- File: vestibular_nerve.mp3 ---
+Vestibular nerve. Carries balance signals from the semicircular canals and the balance sacs to the brain. Together with the cochlear nerve it forms the eighth cranial nerve. Inflammation of this nerve can cause sudden, severe dizziness.
+
+--- File: artery.mp3 ---
+Labyrinthine artery. A very thin artery that is the main blood supply of the inner ear. It has no backup route, so if it becomes blocked, a person can suddenly lose hearing and feel strong vertigo.
+
+========== ARABIC  →  public/audio/ar/ ==========
+
+--- File: cochlea.mp3 ---
+القوقعة. أنبوب مملوء بالسائل وملتف مثل صدفة الحلزون، بحجم حبة البازلاء تقريبًا. في داخله آلاف الخلايا الشعرية الصغيرة التي تحوّل اهتزازات الصوت إلى إشارات كهربائية. الأصوات الحادة تُلتقط قرب مدخلها، والأصوات الغليظة قرب قمتها.
+
+--- File: canals.mp3 ---
+القنوات الهلالية. ثلاث حلقات مملوءة بالسائل، متعامدة على بعضها مثل زاوية الصندوق. عندما تدير رأسك أو تومئ به أو تميله، يتأخر السائل في الحركة فيثني خلايا شعرية صغيرة. وهكذا يعرف دماغك كيف يدور رأسك.
+
+--- File: cochlear_nerve.mp3 ---
+العصب القوقعي. عشرات الآلاف من الألياف العصبية التي تنقل إشارات الصوت من القوقعة إلى جذع الدماغ. وهو نصف العصب القحفي الثامن، عصب السمع والتوازن.
+
+--- File: vestibular_nerve.mp3 ---
+العصب الدهليزي. ينقل إشارات التوازن من القنوات الهلالية وأكياس التوازن إلى الدماغ. ويشكّل مع العصب القوقعي العصب القحفي الثامن. التهاب هذا العصب قد يسبب دوخة مفاجئة وشديدة.
+
+--- File: artery.mp3 ---
+الشريان التيهي. شريان رفيع جدًا وهو المصدر الرئيسي للدم في الأذن الداخلية. لا يوجد له طريق بديل، لذلك إذا انسدّ قد يفقد الشخص سمعه فجأة ويشعر بدوار شديد.
+
+
+Total: about 1973 characters (the free plan gives 10,000 a month).

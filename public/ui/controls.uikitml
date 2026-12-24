@@ -1,0 +1,68 @@
+<!-- Ear Explorer – control panel (Meta Horizon Kit components) -->
+<style>
+  .panel-root { flex-direction: column; width: 360px; }
+  .content {
+    flex-direction: column; gap: 12px;
+    padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px;
+  }
+  .eyebrow { color: #a8a8a8; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+  .title { color: #f0f0f0; font-size: 24px; font-weight: 700; line-height: 30px; }
+  .hint { color: #c8ccd2; font-size: 15px; line-height: 21px; }
+  .section { color: #a8a8a8; font-size: 14px; font-weight: 600; }
+  .row { flex-direction: row; gap: 8px; align-items: center; }
+  .spread { flex-direction: row; align-items: center; justify-content: space-between; }
+  .item { color: #e6e6e6; font-size: 16px; }
+  .value { color: #e6e6e6; font-size: 16px; font-weight: 600; }
+  .grow { flex-grow: 1; }
+  .credit { color: #8a8a8a; font-size: 12px; line-height: 16px; }
+</style>
+<Panel class="panel-root">
+  <div class="content">
+    <div class="eyebrow">EAR EXPLORER</div>
+    <div class="title">Your hidden sense of balance</div>
+    <div class="hint">Point at a part and press to learn about it. Swipe on the ear to turn it.</div>
+    <Button id="xr-button" variant="primary">
+      <ButtonIcon><RectangleGoggles></RectangleGoggles></ButtonIcon>
+      <ButtonLabel>Start in XR</ButtonLabel>
+    </Button>
+    <Divider></Divider>
+    <div class="section">Volume</div>
+    <Slider id="volume-slider"></Slider>
+    <Divider></Divider>
+    <div class="section">Demos</div>
+    <div class="spread">
+      <div class="item">Hearing demo</div>
+      <Toggle id="hearing-toggle"></Toggle>
+    </div>
+    <div class="row">
+      <div class="item">Note</div>
+      <Button id="note-low-button" variant="secondary" class="grow">
+        <ButtonLabel>Low</ButtonLabel>
+      </Button>
+      <Button id="note-mid-button" variant="primary" class="grow">
+        <ButtonLabel>Mid</ButtonLabel>
+      </Button>
+      <Button id="note-high-button" variant="secondary" class="grow">
+        <ButtonLabel>High</ButtonLabel>
+      </Button>
+    </div>
+    <div class="spread">
+      <div class="item">Balance demo</div>
+      <Toggle id="balance-toggle"></Toggle>
+    </div>
+    <div class="spread">
+      <div class="item">Loose crystals</div>
+      <Toggle id="crystals-toggle"></Toggle>
+    </div>
+    <div class="spread">
+      <div class="item">Take parts out</div>
+      <Toggle id="detach-toggle"></Toggle>
+    </div>
+    <Divider></Divider>
+    <Button id="reset-button" variant="tertiary">
+      <ButtonIcon><RotateCcw></RotateCcw></ButtonIcon>
+      <ButtonLabel>Reset</ButtonLabel>
+    </Button>
+    <div class="credit">Inner ear model: R. van den Berg, Sketchfab (CC BY 4.0), modified</div>
+  </div>
+</Panel>

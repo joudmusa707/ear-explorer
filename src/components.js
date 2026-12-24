@@ -1,9 +1,5 @@
-/**
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
 import { defineComponents } from '@iwsdk/core';
-import { Robot } from './robot-component.js';
-export default defineComponents([Robot]);
+
+// Components the scene editor should know about (none needed for Ear Explorer).
+// Our own components are in ear-components.js and are registered in index.js.
+export default defineComponents([]);
